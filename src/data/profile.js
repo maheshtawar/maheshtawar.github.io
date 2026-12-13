@@ -16,7 +16,7 @@ export const personalInfo = {
   location: 'Pune, India',
   email: 'mahesh28tawar@gmail.com',
   phone: '+91-9923339221',
-  resume: 'https://drive.google.com/file/d/10GGVoX9YMCOFdd85DQz4covdv2vhv3ym/view?usp=sharing',
+  resume: 'https://drive.google.com/file/d/1ePBt7U-koaBEmX8RMuTkgNtGogYRVHkT/view?usp=sharing',
   profileImage: '/mahesh-portrait.jpg',
   engineeringImage: '/mahesh-devsecops.jpg',
   social: {
@@ -366,16 +366,3 @@ Open to new opportunities!`,
   whoami: `Mahesh Tawar — Java Backend Developer
 Building scalable systems with Spring Boot, Microservices, MySQL & Redis.`,
 };
-
-// =========================================
-// CONTACT FORM & SPREADSHEET CONFIGURATION
-// =========================================
-export const contactConfig = {
-  // Your Google Sheet / Excel document:
-  googleSheetDocUrl: 'https://docs.google.com/spreadsheets/d/1LOrJ4U6Q1t50QoVDsxEytPPGvv5uSo6TIkiPLihyf-I/edit?gid=600720360#gid=600720360',
-  googleSheetId: '1LOrJ4U6Q1t50QoVDsxEytPPGvv5uSo6TIkiPLihyf-I',
-
-  // Google Apps Script Web App URL:
-  googleSheetScriptUrl: 'https://script.google.com/macros/s/AKfycbz7HCtEgPa6EhfuHlVMKmpKIiRpopiORzVuhHg6ib38tdxyg38Msr3ia92VJsH9I9-8/exec',
-};
-
