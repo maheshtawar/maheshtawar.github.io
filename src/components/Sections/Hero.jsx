@@ -4,11 +4,11 @@ import { usePortfolio } from '../../context/PortfolioContext';
 import MagneticButton from '../UI/MagneticButton';
 
 const ROLES = [
-  'Java Backend Developer',
-  'Secure Systems Engineer',
-  'Spring Boot Specialist',
-  'Zero-Trust Auth & Encryption Architect',
-  'Database Optimization Engineer',
+  'Senior Software Engineer',
+  'Java Backend & Full Stack Developer',
+  'Spring Boot & Microservices Architect',
+  'Zero-Trust Auth & Encryption Engineer',
+  'Database Optimization Specialist',
   'High-Throughput API Developer',
 ];
 
@@ -29,7 +29,7 @@ const TECH_BADGES = [
   'Microservices',
   'MySQL',
   'Redis',
-  'AES / JWE',
+  'OAuth 2.0',
   'Docker',
 ];
 
@@ -182,7 +182,7 @@ const Hero = () => {
           <span className="hud-divider" style={{ color: 'var(--border)' }}>|</span>
 
           <span className="hud-item text-mono" style={{ fontSize: '0.68rem', color: 'var(--text-secondary)' }}>
-            ROLE: <strong style={{ color: 'var(--text-primary)' }}>Senior Project Associate I @ MKCL</strong>
+            ROLE: <strong style={{ color: 'var(--text-primary)' }}>Senior Software Engineer @ MKCL</strong>
           </span>
 
           <span className="hud-divider" style={{ color: 'var(--border)' }}>|</span>
@@ -256,7 +256,7 @@ const Hero = () => {
             {/* Sophisticated Dynamic Role Rotator */}
             <div
               style={{
-                height: '42px',
+                minHeight: '42px',
                 display: 'flex',
                 alignItems: 'center',
                 gap: '8px',
@@ -451,7 +451,7 @@ const Hero = () => {
                 }}
               />
 
-              {/* Floating verified promotion badge */}
+              {/* Floating verified experience badge */}
               <div
                 style={{
                   position: 'absolute',
@@ -471,7 +471,7 @@ const Hero = () => {
                 }}
               >
                 <span className="text-mono" style={{ fontSize: '0.68rem', color: 'var(--text-primary)', fontWeight: 600 }}>
-                  2× PROMOTED IN 2 YRS
+                  2.5+ YRS · 7 MULTI-TENANT ENVS
                 </span>
                 <span style={{ fontSize: '0.8rem', color: 'var(--accent)' }}>✦</span>
               </div>
@@ -498,7 +498,7 @@ const Hero = () => {
                     style={{
                       cursor: 'pointer',
                       border: isSelected ? '1px solid var(--accent)' : '1px solid var(--border)',
-                      background: isSelected ? 'var(--accent)' : 'var(--bg-tertiary)',
+                      background: isSelected ? 'var(--accent-dark)' : 'var(--bg-tertiary)',
                       color: isSelected ? '#ffffff' : 'var(--text-secondary)',
                       boxShadow: isSelected ? '0 0 14px var(--accent-glow)' : 'none',
                       transition: 'all 0.2s ease',

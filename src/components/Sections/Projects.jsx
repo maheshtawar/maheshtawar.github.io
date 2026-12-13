@@ -181,9 +181,9 @@ const ProjectModal = ({ project, onClose }) => {
                     style={{
                       padding: '8px 12px',
                       borderRadius: '8px',
-                      background: isSelected ? 'var(--accent)' : 'var(--bg-secondary)',
+                      background: isSelected ? 'var(--accent-dark)' : 'var(--bg-secondary)',
                       color: isSelected ? '#ffffff' : 'var(--text-secondary)',
-                      border: isSelected ? '1px solid var(--accent-light)' : '1px solid var(--border)',
+                      border: isSelected ? '1px solid var(--accent)' : '1px solid var(--border)',
                       cursor: 'pointer',
                       textAlign: 'left',
                       whiteSpace: 'nowrap',
@@ -321,7 +321,7 @@ const Projects = () => {
                 cursor: 'pointer',
                 borderColor: selectedCategory === cat ? 'var(--accent)' : 'var(--border)',
                 background: selectedCategory === cat ? 'var(--accent-subtle)' : 'var(--bg-tertiary)',
-                color: selectedCategory === cat ? 'var(--accent)' : 'var(--text-secondary)',
+                color: selectedCategory === cat ? 'var(--accent-light)' : 'var(--text-secondary)',
               }}
             >
               {cat}
@@ -370,7 +370,7 @@ const Projects = () => {
                       position: 'absolute',
                       top: '12px',
                       right: '12px',
-                      background: 'var(--accent)',
+                      background: 'var(--accent-dark)',
                       color: '#ffffff',
                       fontSize: '0.65rem',
                       fontFamily: 'var(--font-mono)',

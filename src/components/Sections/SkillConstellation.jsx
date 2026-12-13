@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { usePortfolio } from '../../context/PortfolioContext';
+import { useTheme } from '../../context/ThemeContext';
 
 const NODES = [
   {
@@ -12,8 +13,8 @@ const NODES = [
     isCore: true,
     role: 'Primary enterprise language powering high-scale microservices, concurrency, and OOP architecture.',
     usedIn: 'All MKCL tenant profiles, multi-tenant schedulers, enquiry systems.',
-    impact: 'Engineered 15+ production features across 5 multi-tenant profiles.',
-    connectedTo: ['Spring Boot', 'MySQL', 'Redis', 'Microservices', 'REST APIs', 'Docker', 'Security'],
+    impact: 'Engineered 15+ production features across 7 multi-tenant environments.',
+    connectedTo: ['Spring Boot', 'MySQL', 'Redis', 'Microservices', 'REST', 'Docker', 'Spring Security'],
   },
   {
     id: 'Spring Boot',
@@ -25,7 +26,7 @@ const NODES = [
     role: 'Production-grade enterprise framework for microservices, dependency injection, and REST endpoints.',
     usedIn: 'MKCL core services, dynamic receipt engine with QR codes & GST calculation.',
     impact: 'Zero-deployment architecture with config-driven notification & scheduling engines.',
-    connectedTo: ['Java 17', 'REST APIs', 'Microservices', 'MySQL', 'Redis', 'Security'],
+    connectedTo: ['Java 17', 'REST', 'Microservices', 'MySQL', 'Redis', 'Spring Security'],
   },
   {
     id: 'Redis',
@@ -37,7 +38,7 @@ const NODES = [
     role: 'Ultra-low latency in-memory data store for OTP caching, session management, and lookup caching.',
     usedIn: 'OTP verification flows, rate limiting, and frequent query caching.',
     impact: 'Redis Certified Associate Developer. Slashed API latency from 2s to 65ms (97% reduction).',
-    connectedTo: ['Java 17', 'Spring Boot', 'MySQL', 'REST APIs'],
+    connectedTo: ['Java 17', 'Spring Boot', 'MySQL', 'REST'],
   },
   {
     id: 'MySQL',
@@ -64,7 +65,7 @@ const NODES = [
     connectedTo: ['Java 17', 'Spring Boot', 'Docker', 'GitLab CI/CD'],
   },
   {
-    id: 'REST APIs',
+    id: 'REST',
     label: 'REST APIs',
     category: 'API Engineering',
     icon: '📡',
@@ -73,18 +74,18 @@ const NODES = [
     role: 'RESTful API contracts with server-side pagination, JWE/AES encryption, and validation.',
     usedIn: 'Enquiry-to-Admission workflow, bulk 1,000+ user reallocation, admin editing tools.',
     impact: 'Handled 500+ daily active centers with transactional consistency.',
-    connectedTo: ['Spring Boot', 'Vue 3', 'Redis', 'Java 17', 'Security'],
+    connectedTo: ['Spring Boot', 'Vue 3', 'Redis', 'Java 17', 'Spring Security'],
   },
   {
-    id: 'Security',
+    id: 'Spring Security',
     label: 'Spring Security',
     category: 'Secure Systems',
     icon: '🛡️',
     x: 230,
     y: 35,
-    role: 'Zero-trust enterprise security, method-level authorization, AES-256 and JWE token encryption.',
+    role: 'Zero-trust enterprise security, OAuth 2.0/RBAC authorization, AES-256 and JWE token encryption.',
     usedIn: 'Secured OTP verification pipelines, sensitive tenant data access, and CSRF protection.',
-    impact: 'Protected 50,000+ accounts from unauthorized access and eliminated tenant data leakage.',
+    impact: 'Protected 50,000+ accounts from unauthorized access and enforced strict multi-tenant isolation.',
     connectedTo: ['Spring Boot', 'Java 17', 'REST APIs', 'MySQL'],
   },
   {
@@ -97,7 +98,7 @@ const NODES = [
     role: 'Reactive frontend user interfaces built with Composition API and PrimeVue component libraries.',
     usedIn: 'Dynamic forms for admission workflows, admin dashboards with image cropping.',
     impact: 'Fluid client experiences feeding into Spring Boot endpoints without page reloads.',
-    connectedTo: ['REST APIs', 'Java 17'],
+    connectedTo: ['REST', 'Java 17'],
   },
   {
     id: 'Docker',
@@ -118,13 +119,13 @@ const NODES = [
     icon: '🦊',
     x: 590,
     y: 330,
-    role: 'Continuous integration and zero-downtime deployment pipelines for 5 tenant profiles.',
-    usedIn: 'Automated test execution, building JARs, and production rollouts.',
-    impact: 'Maintained 0 deployment incidents across 5 tenant profiles.',
+    role: 'Continuous integration and zero-downtime deployment pipelines across 7 production environments.',
+    usedIn: 'Single-artifact multi-profile releases, automated tests, and Nginx/systemd routing.',
+    impact: 'Maintained 0 deployment incidents across 7 production environments.',
     connectedTo: ['Docker', 'Microservices'],
   },
   {
-    id: 'AI / Python',
+    id: 'Python',
     label: 'Python & AI',
     category: 'Machine Learning',
     icon: '🤖',
@@ -139,6 +140,8 @@ const NODES = [
 
 const SkillConstellation = () => {
   const { selectTech, selectedTech } = usePortfolio();
+  const { theme } = useTheme();
+  const isLight = theme === 'light';
   const [hoveredNode, setHoveredNode] = useState(null);
 
   const activeNodeId = hoveredNode || selectedTech || 'Java 17';
@@ -210,8 +213,8 @@ const SkillConstellation = () => {
                 <stop offset="100%" stopColor="#06b6d4" stopOpacity="0.95" />
               </linearGradient>
               <linearGradient id="lineGradInactive" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="rgba(255,255,255,0.08)" />
-                <stop offset="100%" stopColor="rgba(255,255,255,0.02)" />
+                <stop offset="0%" stopColor={isLight ? 'rgba(15,23,42,0.18)' : 'rgba(255,255,255,0.12)'} />
+                <stop offset="100%" stopColor={isLight ? 'rgba(15,23,42,0.06)' : 'rgba(255,255,255,0.04)'} />
               </linearGradient>
             </defs>
 
@@ -280,15 +283,15 @@ const SkillConstellation = () => {
                       isActive
                         ? '#059669'
                         : isRelated
-                        ? 'rgba(24, 25, 30, 0.95)'
-                        : 'rgba(15, 16, 20, 0.85)'
+                          ? (isLight ? '#ffffff' : 'rgba(24, 25, 30, 0.95)')
+                          : (isLight ? '#f8fafc' : 'rgba(15, 16, 20, 0.85)')
                     }
                     stroke={
                       isActive
                         ? '#34d399'
                         : isRelated
-                        ? 'rgba(16, 185, 129, 0.6)'
-                        : 'rgba(255, 255, 255, 0.14)'
+                          ? (isLight ? 'rgba(5, 150, 105, 0.55)' : 'rgba(16, 185, 129, 0.6)')
+                          : (isLight ? 'rgba(15, 23, 42, 0.18)' : 'rgba(255, 255, 255, 0.14)')
                     }
                     strokeWidth={isActive ? 2.5 : 1.5}
                     style={{
@@ -310,7 +313,13 @@ const SkillConstellation = () => {
                   <text
                     y={node.isCore ? 38 : 32}
                     textAnchor="middle"
-                    fill={isActive ? '#ffffff' : isRelated ? '#e2e8f0' : '#94a3b8'}
+                    fill={
+                      isActive
+                        ? (isLight ? '#047857' : '#ffffff')
+                        : isRelated
+                          ? (isLight ? '#0f172a' : '#e2e8f0')
+                          : (isLight ? '#475569' : '#94a3b8')
+                    }
                     fontSize="11"
                     fontFamily="var(--font-mono)"
                     fontWeight={isActive || node.isCore ? '700' : '500'}
@@ -326,11 +335,11 @@ const SkillConstellation = () => {
         {/* Dynamic Architectural Inspector Card */}
         <div
           style={{
-            background: 'rgba(15, 23, 42, 0.75)',
+            background: 'var(--bg-card)',
             border: '1px solid var(--border-accent)',
             borderRadius: 'var(--radius-lg)',
             padding: 'var(--space-lg)',
-            boxShadow: '0 10px 30px rgba(0, 0, 0, 0.3), 0 0 20px var(--accent-glow)',
+            boxShadow: 'var(--shadow-md), 0 0 20px var(--accent-glow)',
             backdropFilter: 'blur(12px)',
             WebkitBackdropFilter: 'blur(12px)',
           }}

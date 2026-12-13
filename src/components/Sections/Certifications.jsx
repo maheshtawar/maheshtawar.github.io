@@ -1,10 +1,19 @@
 import { useReveal, useCardGlow } from '../../hooks/useAnimations';
 import { certificates } from '../../data/profile';
+import { useTheme } from '../../context/ThemeContext';
+
+const DARK_THEME_COLOR_MAP = {
+  '#092e20': '#34d399',
+  '#0a66c2': '#60a5fa',
+  '#0078d4': '#38bdf8',
+};
 
 const CertCard = ({ cert }) => {
   const cardRef = useReveal({ rootMargin: '0px 0px -40px 0px' });
   const cardGlow = useCardGlow();
+  const { theme } = useTheme();
   const isFlagship = Boolean(cert.flagship);
+  const displayColor = theme === 'dark' ? (DARK_THEME_COLOR_MAP[cert.color.toLowerCase()] || cert.color) : cert.color;
 
   const getFlagshipBadge = () => {
     if (cert.issuer === 'Oracle') return 'ORACLE CERTIFIED OCP';
@@ -42,11 +51,11 @@ const CertCard = ({ cert }) => {
                 height: '34px',
                 borderRadius: '8px',
                 background: 'var(--bg-tertiary)',
-                border: `1px solid ${cert.color}45`,
+                border: `1px solid ${displayColor}45`,
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                color: cert.color,
+                color: displayColor,
                 flexShrink: 0,
               }}
             >
@@ -60,7 +69,7 @@ const CertCard = ({ cert }) => {
               style={{
                 fontSize: '0.7rem',
                 fontWeight: 700,
-                color: cert.color,
+                color: displayColor,
                 letterSpacing: '0.06em',
                 textTransform: 'uppercase',
               }}

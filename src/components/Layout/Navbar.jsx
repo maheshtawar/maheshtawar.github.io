@@ -72,6 +72,11 @@ const Navbar = () => {
                 fontSize: '0.72rem',
                 fontFamily: 'var(--font-mono)',
                 color: 'var(--accent-light)',
+                maxWidth: '170px',
+                whiteSpace: 'nowrap',
+                overflow: 'hidden',
+                textOverflow: 'ellipsis',
+                flexShrink: 1,
               }}
             >
               <span>⚡ {selectedTech}</span>

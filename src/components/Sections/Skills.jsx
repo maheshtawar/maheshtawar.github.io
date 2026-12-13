@@ -54,10 +54,8 @@ const SkillCard = ({ skill, isExpanded, onToggle, isHighlighted }) => {
 };
 
 const CategoryGroup = ({ category, categoryIndex, expandedSkill, onToggleSkill, selectedTech }) => {
-  const catRef = useReveal({ rootMargin: '0px 0px -40px 0px' });
-
   return (
-    <div className="reveal" ref={catRef}>
+    <div>
       {/* Category Header */}
       <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-sm)', marginBottom: 'var(--space-md)' }}>
         <span style={{ fontSize: '1.2rem' }}>{category.icon}</span>
@@ -170,7 +168,7 @@ const Skills = () => {
                 cursor: 'pointer',
                 borderColor: activeFilter === cat ? 'var(--accent)' : 'var(--border)',
                 background: activeFilter === cat ? 'var(--accent-subtle)' : 'var(--bg-tertiary)',
-                color: activeFilter === cat ? 'var(--accent)' : 'var(--text-secondary)',
+                color: activeFilter === cat ? 'var(--accent-light)' : 'var(--text-secondary)',
               }}
             >
               {cat}

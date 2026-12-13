@@ -107,10 +107,10 @@ const About = () => {
                   gap: '6px',
                 }}
               >
-                <span className="text-mono" style={{ fontSize: '0.68rem', color: 'var(--accent-light)', fontWeight: 600 }}>
+                <span className="text-mono" style={{ fontSize: '0.68rem', color: '#34d399', fontWeight: 600 }}>
                   LAB // DEVSECOPS & SECURE ARCHITECTURE
                 </span>
-                <span className="text-mono" style={{ fontSize: '0.62rem', color: 'var(--text-muted)' }}>
+                <span className="text-mono" style={{ fontSize: '0.62rem', color: '#cbd5e1' }}>
                   AWS · AI SECURITY · ANOMALY DETECTION
                 </span>
               </div>
@@ -177,7 +177,7 @@ const About = () => {
                     style={{
                       padding: 'var(--space-md)',
                       borderRadius: 'var(--radius-md)',
-                      background: 'rgba(255, 255, 255, 0.02)',
+                      background: 'var(--bg-tertiary)',
                       border: '1px solid var(--border)',
                     }}
                   >

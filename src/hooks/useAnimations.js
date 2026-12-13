@@ -18,13 +18,29 @@ export const useReveal = (options = {}) => {
       return;
     }
 
-    const threshold = options.threshold || 0.1;
-    const rootMargin = options.rootMargin || '0px 0px -40px 0px';
+    const revealNow = () => {
+      el.classList.add('visible');
+    };
+
+    // Immediately reveal elements already within or above the viewport
+    const checkPosition = () => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= window.innerHeight + 80) {
+        revealNow();
+        return true;
+      }
+      return false;
+    };
+
+    if (checkPosition()) return;
+
+    const threshold = options.threshold ?? 0.01;
+    const rootMargin = options.rootMargin ?? '0px 0px 80px 0px';
 
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          el.classList.add('visible');
+          revealNow();
           observer.unobserve(el);
         }
       },
@@ -35,7 +51,28 @@ export const useReveal = (options = {}) => {
     );
 
     observer.observe(el);
-    return () => observer.unobserve(el);
+
+    const onScroll = () => {
+      if (checkPosition()) {
+        observer.unobserve(el);
+        window.removeEventListener('scroll', onScroll);
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    // Safety fallback so content never stays permanently hidden
+    const fallbackTimer = setTimeout(() => {
+      if (checkPosition()) {
+        observer.unobserve(el);
+        window.removeEventListener('scroll', onScroll);
+      }
+    }, 600);
+
+    return () => {
+      observer.unobserve(el);
+      window.removeEventListener('scroll', onScroll);
+      clearTimeout(fallbackTimer);
+    };
   }, [options.threshold, options.rootMargin]);
 
   return ref;

@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { useReveal } from '../../hooks/useAnimations';
-import { personalInfo, contactConfig } from '../../data/profile';
+import { personalInfo } from '../../data/profile';
 import { usePortfolio } from '../../context/PortfolioContext';
-import { saveMessageToStore, syncToGoogleSheet } from '../../utils/excelExport';
+import { saveMessageToStore } from '../../utils/excelExport';
 import MagneticButton from '../UI/MagneticButton';
 
 const Contact = () => {
   const headerRef = useReveal();
+  const infoRef = useReveal({ rootMargin: '0px 0px -40px 0px' });
   const formRef = useReveal({ rootMargin: '0px 0px -40px 0px' });
   const { copyEmail } = usePortfolio();
 
@@ -25,37 +26,26 @@ const Contact = () => {
   };
 
   const handleOpenMailClient = () => {
+    if (formData.name.trim() && formData.email.trim() && formData.message.trim()) {
+      saveMessageToStore(formData);
+    }
     const subject = encodeURIComponent(formData.subject ? `[Portfolio] ${formData.subject}` : `[Portfolio] Message from ${formData.name || 'Visitor'}`);
     const body = encodeURIComponent(
       `Name: ${formData.name || 'Not provided'}\nEmail: ${formData.email || 'Not provided'}\n\nMessage:\n${formData.message || ''}`
     );
     window.location.href = `mailto:${personalInfo.email}?subject=${subject}&body=${body}`;
+    setStatus('success');
+    setStatusMessage('Opening your email client with the message pre-filled.');
+    setTimeout(() => setStatus('idle'), 5000);
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = (e) => {
     e.preventDefault();
     const errs = validate();
     setErrors(errs);
     if (Object.keys(errs).length > 0) return;
 
-    setStatus('sending');
-    setStatusMessage('');
-
-    // 1. Silently record into persistent Excel database
-    saveMessageToStore(formData);
-
-    // 2. If Google Sheet Webhook URL is configured, silently sync to Google Sheet
-    if (contactConfig?.googleSheetScriptUrl) {
-      syncToGoogleSheet(formData, contactConfig.googleSheetScriptUrl);
-    }
-
-    // 3. Clean, professional customer-facing confirmation
-    setTimeout(() => {
-      setStatus('success');
-      setStatusMessage('Thank you! Your message has been received. I will get back to you shortly.');
-      setFormData({ name: '', email: '', subject: '', message: '' });
-      setTimeout(() => setStatus('idle'), 6000);
-    }, 450);
+    handleOpenMailClient();
   };
 
   const handleChange = (field, value) => {
@@ -79,7 +69,7 @@ const Contact = () => {
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))', gap: 'var(--space-2xl)' }}>
           {/* Contact Direct Info */}
-          <div className="reveal" ref={useReveal()}>
+          <div className="reveal" ref={infoRef}>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-xl)' }}>
               {/* Contact Links */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-md)' }}>

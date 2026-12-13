@@ -109,8 +109,10 @@ const CommandPaletteModal = ({ onClose }) => {
       subtext: 'Download received inquiries in Excel format',
       icon: '📊',
       action: () => {
-        exportMessagesToExcel();
-        showToast('Exported contact messages to Excel');
+        const exported = exportMessagesToExcel();
+        if (exported) {
+          showToast('Exported contact messages to Excel');
+        }
         onClose();
       },
     },

@@ -29,7 +29,7 @@ gsap.registerPlugin(ScrollTrigger);
 function PortfolioApp() {
   useEffect(() => {
     // Dynamic document title
-    document.title = `${personalInfo.fullName} — Java Backend Developer & Secure Systems Architect`;
+    document.title = `${personalInfo.fullName} — ${personalInfo.headline}`;
 
     // Dynamic meta description
     let meta = document.querySelector('meta[name="description"]');

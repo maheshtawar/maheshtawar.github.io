@@ -35,7 +35,20 @@ const QuickLoader = ({ onComplete }) => {
       });
     }, 180);
 
-    return () => clearInterval(interval);
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        clearInterval(interval);
+        sessionStorage.setItem('portfolio_booted', 'true');
+        setIsDone(true);
+        setTimeout(() => onComplete?.(), 100);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+
+    return () => {
+      clearInterval(interval);
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [onComplete]);
 
   const handleSkip = () => {

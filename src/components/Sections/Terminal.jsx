@@ -6,29 +6,29 @@ import { getStoredMessages, exportMessagesToExcel } from '../../utils/excelExpor
 
 const EXTENDED_COMMANDS = {
   ...terminalCommands,
-  whoami: `Mahesh Tawar — Java Backend Developer & Full Stack Engineer
+  whoami: `Mahesh Tawar — Senior Software Engineer (Java Backend & Full Stack)
 Senior Project Associate I @ MKCL (Pune, India)
-2× Promoted in 2 Years | 15+ Production Features Shipped | 50K+ Users Impacted`,
+2.5+ Years | 7 Multi-Tenant Environments | 15+ Production Features | 50K+ Users`,
   stack: `Core Stack:
-  Backend:   Java 17, Spring Boot, Microservices, REST APIs, Spring Security
+  Backend:   Java 17, Spring Boot, Microservices, RESTful APIs, Spring Security, OAuth 2.0
   Database:  MySQL 8.0 (Oracle Certified OCP), Redis (Redis Certified Associate Developer), JDBC
-  Frontend:  Vue 3, PrimeVue, React, ES6+
-  DevOps:    Docker, GitLab CI/CD, Maven, Nginx`,
+  Frontend:  Vue.js 3, PrimeVue, React, ES6+
+  DevOps:    Docker, GitLab CI/CD, Maven, Nginx & systemd`,
   status: `Runtime Status:
   ● Core Services:    OPERATIONAL
-  ● Security Layer:   HARDENED (AES-256 / JWE, Zero-Trust RBAC, 50K+ accounts)
+  ● Security Layer:   HARDENED (OAuth 2.0, AES-256 / JWE, Zero-Trust RBAC, 50K+ accounts)
   ● API Gateway:      HEALTHY (97% latency reduced, <65ms)
   ● Database Pool:    CONNECTED (MySQL 8.0 multi-tenant)
-  ● Cache Cluster:    ACTIVE (Redis cache hit ratio >85%)
-  ● Deployment State: 0 deployment incidents across 5 profiles`,
+  ● Cache Cluster:    ACTIVE (Redis TTL caching & eviction tuning)
+  ● Deployment State: 0 deployment incidents across 7 production environments`,
   security: `Security Architecture & Practices:
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-● Authentication:      AES-256 encrypted OTP pipelines + JWE payload validation
-● Scope Protected:     50,000+ accounts secured against brute force & replay attacks
-● Authorization:       Role-Based Access Control (RBAC) & method-level @PreAuthorize
-● Multi-Tenant:        Zero-leakage row-level schema isolation across 5 college profiles
-● Audit Trails:        Trigger-based immutable audit logging for forensic compliance
-● Injection Immunity:  100% prepared statements via custom JdbcTemplate RowMappers`,
+● Authentication:      AES-256 encrypted OTP pipelines + JWE/JWT & OAuth 2.0 validation
+● Scope Protected:     50,000+ accounts secured against brute force & fraudulent registrations
+● Authorization:       Role-Based Access Control (RBAC) & method-level ownership checks
+● Multi-Tenant:        Strict boundary enforcement across 7 multi-tenant environments
+● Audit Trails:        Trigger-based immutable audit logging for compliance & RCA
+● Injection Immunity:  100% parameterized queries via custom JdbcTemplate RowMappers`,
   metrics: `Production Metrics:
   ⚡ API Response:      2s -> 65ms (97% latency reduction)
   ⚡ Schedulers:        10+ migrated to isolated microservices
@@ -151,7 +151,7 @@ const Terminal = () => {
           <div
             style={{
               background: '#090d16',
-              border: '1px solid rgba(99, 102, 241, 0.3)',
+              border: '1px solid var(--border-accent)',
               borderRadius: 'var(--radius-lg)',
               overflow: 'hidden',
               boxShadow: '0 20px 50px rgba(0, 0, 0, 0.6), 0 0 25px var(--accent-glow)',
@@ -171,10 +171,10 @@ const Terminal = () => {
               <div style={{ width: '12px', height: '12px', borderRadius: '50%', background: '#ef4444' }} />
               <div style={{ width: '12px', height: '12px', borderRadius: '50%', background: '#f59e0b' }} />
               <div style={{ width: '12px', height: '12px', borderRadius: '50%', background: '#22c55e' }} />
-              <span className="text-mono terminal-title-text" style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginLeft: '8px' }}>
+              <span className="text-mono terminal-title-text" style={{ fontSize: '0.72rem', color: '#94a3b8', marginLeft: '8px' }}>
                 mahesh@workstation: ~ (zsh)
               </span>
-              <span className="text-mono terminal-live-badge" style={{ fontSize: '0.68rem', color: 'var(--accent)', marginLeft: 'auto' }}>
+              <span className="text-mono terminal-live-badge" style={{ fontSize: '0.68rem', color: '#34d399', marginLeft: 'auto' }}>
                 ● LIVE RUNTIME
               </span>
             </div>
@@ -200,10 +200,10 @@ const Terminal = () => {
                 <div key={i} style={{ marginBottom: '0.4rem' }}>
                   {entry.type === 'input' ? (
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                      <span style={{ color: 'var(--success)', fontWeight: 'bold' }}>➜</span>
-                      <span style={{ color: 'var(--accent-light)' }}>mahesh@mkcl</span>
+                      <span style={{ color: '#34d399', fontWeight: 'bold' }}>➜</span>
+                      <span style={{ color: '#38bdf8' }}>mahesh@mkcl</span>
                       <span className="terminal-branch" style={{ color: '#64748b' }}>git:(main)</span>
-                      <span style={{ color: 'var(--text-primary)', wordBreak: 'break-all' }}>{entry.text}</span>
+                      <span style={{ color: '#f8fafc', wordBreak: 'break-all' }}>{entry.text}</span>
                     </div>
                   ) : (
                     <pre
@@ -225,8 +225,8 @@ const Terminal = () => {
 
               {/* Input Line */}
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '4px' }}>
-                <span style={{ color: 'var(--success)', fontWeight: 'bold' }}>➜</span>
-                <span style={{ color: 'var(--accent-light)' }}>mahesh@mkcl</span>
+                <span style={{ color: '#34d399', fontWeight: 'bold' }}>➜</span>
+                <span style={{ color: '#38bdf8' }}>mahesh@mkcl</span>
                 <span className="terminal-branch" style={{ color: '#64748b' }}>git:(main)</span>
                 <input
                   ref={inputRef}

@@ -7,11 +7,11 @@ export const personalInfo = {
   firstName: 'Mahesh',
   lastName: 'Tawar',
   fullName: 'Mahesh Tawar',
-  headline: 'Java Backend Developer & Secure Systems Engineer',
-  tagline: 'Building secure, scalable, high-performance systems with Spring Boot, Microservices, MySQL & Redis.',
-  bio: 'Shipped 15+ production features across 5 multi-tenant environments using Java 17, Spring Boot, and MySQL. Secured 50,000+ user accounts with AES/JWE encrypted OTP pipelines, slashed API latency by 97%, and architected zero-leakage multi-tenant isolation.',
+  headline: 'Senior Software Engineer | Java Backend & Full Stack',
+  tagline: 'Building secure, scalable, high-performance systems with Java 17, Spring Boot, Microservices, MySQL & Redis.',
+  bio: 'Java Software Engineer with 2.5+ years of experience shipping 15+ production features across 7 multi-tenant environments using Java 17, Spring Boot, OOP, and MySQL. Secured 50,000+ user accounts with AES/JWE-encrypted OTP pipelines, slashed API latency by 97% (2s → 65ms), led monolithic-to-microservices migration, and architected zero-deployment config-driven engines.',
   philosophy: 'Security and scale are inseparable. I design systems with zero-trust boundaries, defensive input validation, and clean abstractions that protect enterprise data without sacrificing throughput.',
-  currentRole: 'Senior Project Associate I',
+  currentRole: 'Senior Software Engineer (Senior Project Associate I)',
   currentCompany: 'Maharashtra Knowledge Corporation Limited (MKCL)',
   location: 'Pune, India',
   email: 'mahesh28tawar@gmail.com',
@@ -25,7 +25,7 @@ export const personalInfo = {
     portfolio: 'https://maheshtawar.github.io',
   },
   stats: [
-    { label: 'Years Experience', value: '2+' },
+    { label: 'Years Experience', value: '2.5+' },
     { label: 'Production Features', value: '15+' },
     { label: 'Certifications', value: '7+' },
     { label: 'Users Impacted', value: '50K+' },
@@ -48,43 +48,43 @@ export const skills = [
     category: 'Backend',
     icon: '⚙️',
     items: [
-      { name: 'Java 17', description: 'Primary language for building enterprise backend systems' },
-      { name: 'Spring Boot', description: 'Framework for production-grade microservices and REST APIs' },
-      { name: 'REST APIs', description: 'Designed and shipped 15+ RESTful endpoints in production' },
-      { name: 'Microservices', description: 'Migrated monolith schedulers to isolated microservice architecture' },
-      { name: 'Spring Security', description: 'JWT, OTP-based auth, AES/JWE encryption implementations' },
-      { name: 'JDBC / JdbcTemplate', description: 'Custom RowMappers, optimized queries across multi-tenant systems' },
+      { name: 'Java 17', description: 'OOP, multithreading, and enterprise backend systems' },
+      { name: 'Spring Boot', description: 'Production-grade microservices, config-driven engines, and RESTful APIs' },
+      { name: 'RESTful APIs', description: 'Designed and shipped 15+ production APIs with batched lookups & graceful fallback' },
+      { name: 'Microservices', description: 'Led monolithic-to-microservices migration across 7 multi-tenant environments' },
+      { name: 'Spring Security', description: 'OAuth 2.0, RBAC, JWT/JWE authentication, and OTP verification pipelines' },
+      { name: 'JDBC / JdbcTemplate', description: 'Custom RowMappers, SQL join refactoring, N+1 query elimination' },
     ],
   },
   {
     category: 'Security & Systems',
     icon: '🛡️',
     items: [
-      { name: 'Spring Security & RBAC', description: 'Role-based access control, session fixation, and CSRF defense' },
-      { name: 'AES-256 & JWE Encryption', description: 'End-to-end token encryption for OTP flows securing 50,000+ accounts' },
-      { name: 'Multi-Tenant Isolation', description: 'Strict row-level boundary enforcement across 5 enterprise profiles' },
-      { name: 'Audit Trails & Triggers', description: 'MySQL trigger-based audit logging for compliance and forensic history' },
-      { name: 'Zero-Trust API Security', description: 'Defensive DTO validation, parameterized SQL injection immunity' },
+      { name: 'OAuth 2.0 & RBAC', description: 'Role-based access control, token claim validation, session fixation & CSRF defense' },
+      { name: 'AES-256 & JWE Encryption', description: 'End-to-end payload and token encryption for OTP flows securing 50,000+ accounts' },
+      { name: 'Multi-Tenant Isolation', description: 'Strict boundary enforcement and single-artifact deployment across 7 environments' },
+      { name: 'Transaction & Concurrency', description: 'Atomic DB writes, multithreaded chunking, timeout guards, and trigger-based audit trails' },
+      { name: 'Zero-Trust API Security', description: 'Client-server validation parity, ownership checks, parameterized SQL injection immunity' },
     ],
   },
   {
     category: 'Database',
     icon: '🗄️',
     items: [
-      { name: 'MySQL', description: 'Primary database — indexing, optimization, complex joins' },
-      { name: 'Redis', description: 'Caching layer for OTP flows and API response optimization' },
-      { name: 'Query Optimization', description: 'Consolidated 8+ queries, indexed for performance gains' },
-      { name: 'SQL', description: 'Advanced queries, stored procedures, trigger-based audit logging' },
+      { name: 'MySQL', description: 'Multi-column indexing, query refactoring, strict-mode subqueries, complex joins' },
+      { name: 'Redis', description: 'TTL caching, eviction tuning, OTP flows, and API response optimization' },
+      { name: 'Query Optimization', description: 'Eliminated N+1 lookups, consolidated 8+ queries, cut API latency by 97%' },
+      { name: 'SQL', description: 'Advanced joins, schema migrations, stored procedures, trigger-based audit logging' },
     ],
   },
   {
     category: 'Frontend',
     icon: '🖥️',
     items: [
-      { name: 'Vue.js 3', description: 'Production frontend framework with Composition API' },
-      { name: 'PrimeVue', description: 'Component library for enterprise UI development' },
+      { name: 'Vue.js 3', description: 'Production frontend framework with Composition API and dynamic form rendering' },
+      { name: 'PrimeVue', description: 'Component library for enterprise UI and filterable data views' },
       { name: 'React', description: 'Personal projects and portfolio development' },
-      { name: 'JavaScript', description: 'ES6+, async patterns, DOM manipulation' },
+      { name: 'JavaScript', description: 'ES6+, async patterns, client-side validation parity' },
       { name: 'HTML5 / CSS3', description: 'Semantic markup, responsive design, animations' },
     ],
   },
@@ -92,13 +92,13 @@ export const skills = [
     category: 'DevOps & Tools',
     icon: '🔧',
     items: [
-      { name: 'Git', description: 'Version control with branching strategies and code reviews' },
-      { name: 'GitLab CI/CD', description: 'Zero deployment incidents across 5 tenant profiles' },
+      { name: 'Git', description: 'Branch governance, merge conflict resolution, and structured code reviews' },
+      { name: 'GitLab CI/CD', description: 'Zero deployment incidents across 7 production environments via single-build releases' },
       { name: 'Docker', description: 'Containerized development and deployment workflows' },
       { name: 'Maven', description: 'Build automation and dependency management' },
-      { name: 'Nginx', description: 'Reverse proxy and static file serving configuration' },
-      { name: 'Postman', description: 'API testing, collection management, automation' },
-      { name: 'JUnit 5', description: 'Unit and integration testing with edge case coverage' },
+      { name: 'Nginx & systemd', description: 'Reverse proxy, externalized service runtime configs, and environment routing' },
+      { name: 'SLF4J / Logback', description: 'Structured logging, system traceability, and production root cause analysis (RCA)' },
+      { name: 'Postman & JUnit 5', description: 'API testing, parameterized unit/integration tests, and edge-case coverage' },
     ],
   },
   {
@@ -116,51 +116,54 @@ export const skills = [
 
 export const experiences = [
   {
-    title: 'Senior Project Associate I',
-    role: 'Full Stack Developer',
+    title: 'Senior Software Engineer',
+    role: 'Senior Project Associate I · Java Backend & Full Stack',
     company: 'Maharashtra Knowledge Corporation Limited (MKCL)',
     location: 'Pune, India',
     period: 'Jun 2026 – Present',
-    type: 'promotion',
-    technologies: ['Java 17', 'Spring Boot', 'MySQL', 'Redis', 'Vue 3', 'Microservices'],
+    type: 'current',
+    technologies: ['Java 17', 'Spring Boot', 'MySQL', 'Redis', 'Vue 3', 'Microservices', 'OAuth 2.0'],
     highlights: [
-      'Designed config-driven Enquiry-to-Admission system with dynamic forms — eliminating code changes for every new enquiry type',
-      'Built 2 config-driven engines (Notification + Scheduler) removing code deployments entirely — Teams/Email/SMS via DB templates',
-      'Enabled reallocation of 1,000+ users with bulk processing module featuring transactional integrity and audit trails',
-      'Reduced fraudulent registrations via OTP-based verification with Redis caching, JWE encryption, and JUnit edge case coverage',
-      'Shipped 3 workflow enhancements in one sprint while mentoring 4 developers through structured code reviews',
+      'Architected a configuration-driven multi-stage intake platform across microservices with dynamic forms, client-server validation parity, document handling, and audit controls — eliminating code changes for new workflow types',
+      'Engineered 2 config-driven engines (Notification + Dynamic Scheduler) enabling runtime DB-template, channel-routing, and cron updates without code deployments across Teams, Email, and SMS',
+      'Scaled platform internationalization across 13+ countries by replacing hardcoded regional constraints with dynamic hierarchical schemas, DB-driven regex validation, and backward-compatible bulk imports',
+      'Accelerated backend throughput via SQL join refactoring (eliminating N+1 queries), multi-column indexing, method consolidation for atomic writes, redundant API call removal, and Redis/TTL cache tuning',
+      'Curbed fraudulent registrations with OTP identity verification (mobile + email), Redis caching, JWE encryption, OAuth 2.0/JWT validation, and JUnit edge-case coverage',
+      'Built cross-service validation and transactional bulk-processing modules for 1,000+ user transitions using batched API lookups, graceful downstream fallback, and audit trails',
+      'Hardened distributed batch reliability via multithreaded chunking, timeout/transaction safeguards, non-blocking async processing, state-based delete protection, and structured-logging RCA',
+      'Consolidated multi-profile builds across 4 applications into a single deployable artifact serving 7 production environments via externalized server configs and Nginx, while mentoring 4+ developers via code reviews and CI/CD releases',
     ],
   },
   {
-    title: 'Project Associate',
-    role: 'Backend Developer',
+    title: 'Software Engineer – Backend',
+    role: 'Project Associate · Backend Developer',
     company: 'MKCL',
     location: 'Pune, India',
     period: 'Jun 2025 – May 2026',
-    type: 'promotion',
-    technologies: ['Java 17', 'Spring Boot', 'MySQL', 'Redis', 'JUnit 5', 'CI/CD'],
+    type: 'milestone',
+    technologies: ['Java 17', 'Spring Boot', 'MySQL', 'Redis', 'JUnit 5', 'GitLab CI/CD'],
     highlights: [
-      'Cut API response time from 2s to 65ms (97% reduction) with server-side pagination, indexed queries, and parallel fetching for 500+ daily active centers',
-      'Built dynamic receipt system with QR codes and GST calculations across 4 organizational units with multi-tenant isolation',
-      'Enabled 10,000+ users to re-register across 5 tenant environments using Strategy pattern with fallback mechanisms',
-      'Achieved zero deployment incidents across 5 tenant profiles — owning the full CI/CD lifecycle',
-      'Built admin data-edit module with image cropping, CDN management, version history, and role-based access control',
+      'Cut API latency by 97% (2s → 65ms) for 500+ daily active centers by implementing server-side pagination, indexed SQL queries, and parallel data fetching',
+      'Architected a dynamic tax-compliant receipt service with QR generation and GST calculation engines, enforcing multi-tenant data isolation across 4 organizational units',
+      'Enabled 10,000+ legacy users to transition across 5 tenant environments by applying the Strategy design pattern with backward-compatible fallback workflows',
+      'Achieved zero deployment incidents across 5 tenant profiles by owning GitLab CI/CD release management, branch management, smoke testing, and post-release health checks',
+      'Delivered an RBAC-enforced admin platform with CDN-backed document pipelines, media processing, version history, and JUnit-validated access controls',
     ],
   },
   {
-    title: 'Project Trainee',
-    role: 'Software Engineer',
+    title: 'Junior Software Engineer',
+    role: 'Project Trainee · Software Engineer',
     company: 'MKCL',
     location: 'Pune, India',
     period: 'Mar 2024 – May 2025',
     type: 'start',
     technologies: ['Java', 'Spring Boot', 'MySQL', 'JDBC', 'Microservices'],
     highlights: [
-      'Reduced operational overhead by ~80% with automated job scheduler replacing fully manual processes',
-      'Improved account security for 50,000+ users via OTP-based password reset with AES encryption',
-      'Built cascading user-data cleanup module with transactional deletes and trigger-based audit logging — zero data loss',
-      'Consolidated 8+ backend queries into optimized JDBC/JdbcTemplate queries with custom RowMappers across 7 data tabs',
-      'Migrated 10+ schedulers from monolith to dedicated microservice with Spring profile-based tenant isolation',
+      'Eliminated ~80% of manual operational overhead by engineering an automated multi-cadence job scheduler (biweekly/monthly/yearly) verified with JUnit parameterized tests',
+      'Secured authentication for 50,000+ users by implementing OTP-based credential recovery with AES encryption, password-history enforcement, and unit-tested services',
+      'Engineered a zero-data-loss cascading cleanup pipeline using transactional deletes, trigger-based audit logging, and point-in-time recovery',
+      'Reduced profile page load time by consolidating 8+ backend queries into optimized JDBC/JdbcTemplate calls with custom RowMappers across 7 data tabs',
+      'Migrated 10+ schedulers from monolithic architecture to a dedicated microservice with Spring profile-based tenant isolation and post-migration production monitoring',
     ],
   },
 ];
@@ -289,52 +292,53 @@ export const education = [
 ];
 
 export const engineeringProcess = [
-  { step: 'API Design', description: 'RESTful endpoints with proper status codes, validation, and versioning', icon: '📡' },
-  { step: 'Business Logic', description: 'Clean service layer with Strategy, Builder, and Template patterns', icon: '🧠' },
-  { step: 'Caching', description: 'Redis-based caching for OTP flows and high-traffic API responses', icon: '⚡' },
-  { step: 'Database', description: 'Indexed queries, pagination, multi-tenant isolation, audit logging', icon: '🗄️' },
-  { step: 'Testing', description: 'JUnit 5 with edge case coverage, integration tests for critical flows', icon: '🧪' },
-  { step: 'Deployment', description: 'GitLab CI/CD pipelines with zero-incident deployment record', icon: '🚀' },
+  { step: 'API Design', description: 'RESTful endpoints with client-server validation parity, versioning, and OAuth 2.0/RBAC', icon: '📡' },
+  { step: 'Service Architecture', description: 'Clean OOP service layer using Strategy, Factory, and config-driven patterns', icon: '🧠' },
+  { step: 'Caching', description: 'Redis TTL caching & eviction tuning for OTP flows and high-traffic APIs', icon: '⚡' },
+  { step: 'Database', description: 'Multi-column indexing, N+1 query elimination, multi-tenant isolation, audit logging', icon: '🗄️' },
+  { step: 'Testing & RCA', description: 'JUnit 5 parameterized & edge-case coverage, structured logging, and production RCA', icon: '🧪' },
+  { step: 'Deployment', description: 'Single-artifact GitLab CI/CD pipelines across 7 environments with zero incidents', icon: '🚀' },
 ];
 
 export const terminalCommands = {
   help: `Available commands:
-  about     — Who am I
-  skills    — Technical skills
+  about      — Who am I
+  skills     — Technical skills
   experience — Work history
-  projects  — Featured projects
-  education — Academic background
-  contact   — Get in touch
-  security  — Secure system architecture & practices
-  messages  — View logged contact messages
-  excel     — Export contact messages to Excel (.csv)
-  resume    — Download resume
-  clear     — Clear terminal`,
+  projects   — Featured projects
+  education  — Academic background
+  contact    — Get in touch
+  security   — Secure system architecture & practices
+  messages   — View logged contact messages
+  excel      — Export contact messages to Excel (.csv)
+  resume     — Download resume
+  clear      — Clear terminal`,
   about: `Mahesh Tawar
 ━━━━━━━━━━━━━━━━━━━━
-Java Backend Developer
-Senior Project Associate I @ MKCL, Pune
+Senior Software Engineer (Java Backend & Full Stack)
+MKCL, Pune · 2.5+ Years Experience
 
-2× Promoted in 2 Years
+7 Multi-Tenant Environments
 15+ Production Features Shipped
 50,000+ Users Impacted`,
   skills: `Technical Skills
 ━━━━━━━━━━━━━━━━━━━━
-Backend:   Java 17 · Spring Boot · REST APIs · Microservices
-Database:  MySQL · Redis · Query Optimization
-Frontend:  Vue 3 · React · PrimeVue · JavaScript
-DevOps:    Git · GitLab CI/CD · Docker · Maven · Nginx
+Backend:   Java 17 · Spring Boot · RESTful APIs · Microservices · OAuth 2.0 · RBAC
+Database:  MySQL · Redis · Query Optimization · Indexing · Caching
+Frontend:  Vue.js 3 · React · PrimeVue · JavaScript
+DevOps:    Git · GitLab CI/CD · Docker · Nginx · systemd · Maven
+Testing:   JUnit 5 · Integration Testing · Postman · SLF4J/Logback
 AI/ML:     Python · OpenCV · TensorFlow · ONNX Runtime`,
   experience: `Career Journey
 ━━━━━━━━━━━━━━━━━━━━
-▸ Senior Project Associate I — MKCL (Jun 2026 – Present)
-  Full Stack Developer · ↑ Promoted
+▸ Senior Software Engineer — MKCL (Jun 2026 – Present)
+  Senior Project Associate I · Java Backend & Full Stack
 
-▸ Project Associate — MKCL (Jun 2025 – May 2026)
-  Backend Developer · ↑ Promoted
+▸ Software Engineer – Backend — MKCL (Jun 2025 – May 2026)
+  Project Associate · Backend Developer
 
-▸ Project Trainee — MKCL (Mar 2024 – May 2025)
-  Software Engineer · Starting Role`,
+▸ Junior Software Engineer — MKCL (Mar 2024 – May 2025)
+  Project Trainee · Software Engineer`,
   projects: `Featured Projects
 ━━━━━━━━━━━━━━━━━━━━
 ▸ Face Recognition Attendance System
@@ -347,10 +351,10 @@ AI/ML:     Python · OpenCV · TensorFlow · ONNX Runtime`,
   Python · Tkinter · Desktop`,
   education: `Education
 ━━━━━━━━━━━━━━━━━━━━
-▸ M.Sc. Computer Science
+▸ M.Sc. Computer Science (8.83 CGPA)
   Sinhgad College of Science, Pune (2021–2023)
 
-▸ B.Sc. Computer Science
+▸ B.Sc. Computer Science (89.05% Distinction)
   Sinhgad College of Science, Pune (2018–2021)`,
   contact: `Contact Information
 ━━━━━━━━━━━━━━━━━━━━
@@ -363,6 +367,6 @@ Location: Pune, India
 Open to new opportunities!`,
   resume: `Opening resume...
 → /Mahesh_Tawar.pdf`,
-  whoami: `Mahesh Tawar — Java Backend Developer
-Building scalable systems with Spring Boot, Microservices, MySQL & Redis.`,
+  whoami: `Mahesh Tawar — Senior Software Engineer (Java Backend & Full Stack)
+Building secure, scalable systems with Java 17, Spring Boot, Microservices, MySQL & Redis.`,
 };

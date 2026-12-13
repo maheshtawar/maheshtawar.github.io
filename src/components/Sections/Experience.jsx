@@ -6,19 +6,19 @@ import { usePortfolio } from '../../context/PortfolioContext';
 // Milestone detailed Problem -> Implementation -> Result data
 const MILESTONE_BREAKDOWNS = {
   0: {
-    problem: 'Manual code deployments were required every time admission enquiry formats or notification templates changed across colleges.',
-    implementation: 'Architected dynamic config-driven form builders and database-templated notification engines (Teams, Email, SMS) using Java 17 and Spring Boot.',
-    result: 'Zero deployment incidents; eliminated repeated code changes across 5 multi-tenant profiles; successfully processed bulk reallocation of 1,000+ users.',
+    problem: 'Manual code deployments were required whenever intake workflows, notification templates, or regional rules changed across countries and tenants.',
+    implementation: 'Architected config-driven intake, notification, and dynamic scheduler engines with JWE/OAuth 2.0 OTP verification, hierarchical i18n schemas across 13+ countries, and single-artifact multi-profile builds.',
+    result: 'Zero code deployments for new workflow types or templates; served 7 production environments via one deployable artifact and processed 1,000+ cross-service user transitions.',
   },
   1: {
     problem: 'Peak-hour admissions generated high database load with API latency spiking up to 2 seconds for 500+ daily active centers.',
-    implementation: 'Introduced Redis caching layer for OTP verification, server-side pagination, parallel query execution, and indexed MySQL joins.',
-    result: 'Slashed API response time from 2s to 65ms (97% latency reduction), enabling 10,000+ users to re-register smoothly.',
+    implementation: 'Implemented server-side pagination, indexed MySQL joins, parallel data fetching, QR/GST receipt services, and Strategy-pattern legacy fallback workflows.',
+    result: 'Slashed API latency by 97% (2s → 65ms), transitioned 10,000+ legacy users across 5 tenant environments, and maintained zero deployment incidents.',
   },
   2: {
     problem: 'Job execution was tightly coupled inside monolith codebase, requiring manual intervention and risking memory bottlenecks.',
     implementation: 'Decoupled and migrated 10+ schedulers into dedicated Spring Boot microservice containers with custom JDBC RowMappers and trigger-based audit logging.',
-    result: 'Automated 100% of routine batch jobs, reducing operational maintenance overhead by ~80% and securing 50,000+ accounts.',
+    result: 'Automated routine batch jobs, reducing operational maintenance overhead by ~80% and securing 50,000+ accounts with AES-encrypted OTP recovery.',
   },
 };
 
@@ -27,6 +27,8 @@ const TimelineItem = ({ exp, index, isLast, selectedTech }) => {
   const [showBreakdown, setShowBreakdown] = useState(true);
 
   const typeColors = {
+    current: 'var(--accent)',
+    milestone: 'var(--accent)',
     promotion: 'var(--accent)',
     start: 'var(--success)',
   };
@@ -108,7 +110,7 @@ const TimelineItem = ({ exp, index, isLast, selectedTech }) => {
               {exp.period}
             </span>
 
-            {exp.type === 'promotion' && (
+            {(exp.type === 'current' || exp.type === 'milestone' || exp.type === 'promotion') && (
               <span
                 className="text-mono"
                 style={{
@@ -122,7 +124,7 @@ const TimelineItem = ({ exp, index, isLast, selectedTech }) => {
                   border: '1px solid var(--border-accent)',
                 }}
               >
-                ↑ PROMOTED
+                {exp.type === 'current' ? '● CURRENT ROLE' : '◆ KEY MILESTONE'}
               </span>
             )}
           </div>
@@ -250,7 +252,7 @@ const Experience = () => {
           <span className="text-label">Career Progression & Impact</span>
           <h2 className="heading-section">Experience & Milestones</h2>
           <p className="text-body">
-            2× Promoted in 2 Years at MKCL. From monolith maintenance to architecting zero-deployment microservices and high-throughput databases.
+            2.5+ years of backend & full-stack engineering at MKCL. From monolith maintenance to architecting zero-deployment config-driven microservices across 7 production environments.
           </p>
         </div>
 
